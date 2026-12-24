@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import Button from '@material-ui/core/Button';
+import Button from '@mui/material/Button';
 import React from 'react';
-import Typography from '@material-ui/core/Typography';
+import Typography from '@mui/material/Typography';
 import Head from 'next/head';
 
 const App = () =>  {
@@ -21,9 +21,7 @@ const App = () =>  {
                 <center>This is a simple interface for finding basic information about SpaceX Launchpads!</center>        
           </Typography>
 
-          <Link href={{ pathname: '/Launchpads'}}>
-              <center><Button variant="contained" color="primary">Click Here To Get Started</Button></center>
-          </Link>
+          <center><Button component={Link} href="/Launchpads" variant="contained" color="primary">Click Here To Get Started</Button></center>
 
     </>
   )

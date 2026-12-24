@@ -1,27 +1,13 @@
 import Link from 'next/link';
 import React from 'react';
-import Breadcrumbs from '@material-ui/core/Breadcrumbs';
-import Card from '@material-ui/core/Card';
-import axios from "axios";
-import Typography from '@material-ui/core/Typography';
+import Breadcrumbs from '@mui/material/Breadcrumbs';
+import Card from '@mui/material/Card';
+import Typography from '@mui/material/Typography';
 import Head from 'next/head';
-import CardContent from '@material-ui/core/CardContent';
-import { makeStyles } from '@material-ui/core/styles';
-
-const useStyles = makeStyles({
-  root: {
-    color: "#0000FF",
-  },
-});
+import CardContent from '@mui/material/CardContent';
+import { fetchLaunchpads } from '../../lib/launchpads';
 
 const AllLaunchpads = ( { allData } ) =>  {
-
-const classes = useStyles();
-
-const handleClick = (e) => {
-   e.preventDefault();
-   return;
-}
 
   return (
     <>
@@ -33,10 +19,10 @@ const handleClick = (e) => {
       <center>
       <Breadcrumbs aria-label="breadcrumb">
 
-        <Link color="inherit" href="/" onClick={handleClick}>
+        <Link style={{ color: 'inherit' }} href="/">
           Main Page
         </Link>
-        <Link color="inherit" href="/Launchpads" onClick={handleClick}>
+        <Link style={{ color: 'inherit' }} href="/Launchpads">
           All Launchpads
         </Link>
 
@@ -47,12 +33,12 @@ const handleClick = (e) => {
 
         <CardContent>
           
-          <Typography variant="h1" component="h2" gutterBottom>
-              <center className={classes.root} >Launchpads Land</center>        
+          <Typography variant="h1" component="h2" color="blue" gutterBottom>
+              Launchpads Land
           </Typography>
 
-          <Typography variant="h6" component="h2" gutterBottom>
-              <center className={classes.root}>Click on a Launchpad below!</center>        
+          <Typography variant="h6" component="h2" color="blue" gutterBottom>
+              Click on a Launchpad below!
           </Typography>
 
         </CardContent>
@@ -63,7 +49,7 @@ const handleClick = (e) => {
       
       {allData.map((value) => (
       
-        <Card>
+        <Card key={value.id}>
           <Link href={{ pathname: `/Launchpads/${value.id}`}}>
                 <Typography variant="h5" component="h5" gutterBottom>
                 {value.full_name}
@@ -82,8 +68,8 @@ const handleClick = (e) => {
   }
 
  export const getStaticProps = async () => {
-  const response_data = await axios.get("https://api.spacexdata.com/v4/launchpads");
-  return { props: { allData: response_data.data } };
+  const allData = await fetchLaunchpads();
+  return { props: { allData } };
 };
 
 export default AllLaunchpads;

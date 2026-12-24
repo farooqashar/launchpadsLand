@@ -1,40 +1,27 @@
-import Breadcrumbs from '@material-ui/core/Breadcrumbs';
+import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Link from 'next/link';
 import Head from 'next/head';
-import React, { useState, useEffect } from "react";
-import Card from '@material-ui/core/Card';
-import CardActions from '@material-ui/core/CardActions';
-import CardContent from '@material-ui/core/CardContent';
-import CardHeader from '@material-ui/core/CardHeader';
-import Typography from '@material-ui/core/Typography';
-import Collapse from '@material-ui/core/Collapse';
-import Avatar from '@material-ui/core/Avatar';
-import IconButton from '@material-ui/core/IconButton';
-import FavoriteIcon from '@material-ui/icons/Favorite';
-import LinkIcon from '@material-ui/icons/Link';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
-import Snackbar from '@material-ui/core/Snackbar';
-import MuiAlert from '@material-ui/lab/Alert';
-import axios from "axios";
-import { makeStyles } from '@material-ui/core/styles';
-import FavoriteBorderOutlinedIcon from '@material-ui/icons/FavoriteBorderOutlined';
-
-const useStyles = makeStyles({
-  root: {
-    color: "#0000FF",
-  },
-});
+import React, { useState } from "react";
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import CardHeader from '@mui/material/CardHeader';
+import Typography from '@mui/material/Typography';
+import Collapse from '@mui/material/Collapse';
+import Avatar from '@mui/material/Avatar';
+import IconButton from '@mui/material/IconButton';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import LinkIcon from '@mui/icons-material/Link';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
+import { fetchLaunchpads } from '../../lib/launchpads';
 
 const SpecificLaunchPad = ( {allData} ) =>  {
-  const classes = useStyles();
   const [expanded, setExpanded] = useState(false);
   const [favorites, setFavorites] = useState(false);
   const [open, setOpen] = useState(false);
-
-    const handleClick = (e) => {
-      e.preventDefault();
-      return;
-   }
 
     const handleExpandClick = () => {
       setExpanded(!expanded);
@@ -46,7 +33,7 @@ const SpecificLaunchPad = ( {allData} ) =>  {
 
     };
   
-    const handleFavoritesClose = (reason) => {
+    const handleFavoritesClose = (_event, reason) => {
       if (reason === 'clickaway') {
         return;
       }
@@ -61,19 +48,19 @@ const SpecificLaunchPad = ( {allData} ) =>  {
       </Head>
 
       <Breadcrumbs aria-label="breadcrumb">
-          <Link color="inherit" href="/" onClick={handleClick}>
+          <Link style={{ color: 'inherit' }} href="/">
             Main Page
           </Link>
-          <Link color="inherit" href="/Launchpads" onClick={handleClick}>
+          <Link style={{ color: 'inherit' }} href="/Launchpads">
             All Launchpads
           </Link>
-          <Link color="inherit" href={{pathname: `/Launchpads/${allData.id}`}} onClick={handleClick}>
+          <Link style={{ color: 'inherit' }} href={`/Launchpads/${allData.id}`}>
             Specific Launchpad
           </Link>
         </Breadcrumbs>
 
         
-      <b><center><h1 className={classes.root}>Information</h1></center></b>        
+      <h1 style={{ color: 'blue', textAlign: 'center' }}>Information</h1>
 
       <Card >
 
@@ -106,11 +93,9 @@ const SpecificLaunchPad = ( {allData} ) =>  {
           </MuiAlert>
         </Snackbar>
 
-        <Link href="https://www.spacex.com/">
-          <IconButton aria-label="Link">
-            <LinkIcon />
-          </IconButton>
-        </Link>
+        <IconButton href="https://www.spacex.com/" aria-label="Link">
+          <LinkIcon />
+        </IconButton>
 
         <IconButton
           onClick={handleExpandClick}
@@ -158,21 +143,16 @@ const SpecificLaunchPad = ( {allData} ) =>  {
     
 export const getStaticProps = async (context) => {
 
-  const response_data = await axios.get(`https://api.spacexdata.com/v4/launchpads/${context.params.launchpad}`);
+  const allData = await fetchLaunchpads(context.params.launchpad);
 
-  return { props: { allData: response_data.data } };
+  return { props: { allData } };
 
 };
 
 export const getStaticPaths = async () =>  {
 
-  const response_data = await axios.get(`https://api.spacexdata.com/v4/Launchpads/`);
-
-  const paths = [];
-
-  response_data.data.forEach( (element) => {
-    paths.push( { params: { launchpad: element.id}});
-  })
+  const launchpads = await fetchLaunchpads();
+  const paths = launchpads.map(({ id }) => ({ params: { launchpad: id } }));
 
   return {
     paths:  paths,
