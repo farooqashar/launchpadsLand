@@ -14,21 +14,21 @@ Live site: https://launchpads-land.vercel.app/
 
 ## Tech stack
 
-- Next.js 10 (`getStaticProps` / `getStaticPaths`)
-- React 17
-- Material-UI v4 (`@material-ui/core`, `@material-ui/icons`, `@material-ui/lab`)
-- axios
+- Next.js 16 (`getStaticProps` / `getStaticPaths`)
+- React 19
+- Material UI
+- Native `fetch` for the SpaceX API
 
 ## Running locally
 
+Use Node.js 22 or newer. The production build needs access to the SpaceX API.
+
 ```bash
-npm install
+npm ci
 npm run dev      # development server on http://localhost:3000
 npm run build    # production build (fetches launchpad data from the SpaceX API)
 npm run start    # serve the production build
 ```
-
-The dependencies are pinned to 2021-era versions (Next.js 10, React 17), so an older Node.js release may be needed.
 
 ## Project structure
 
